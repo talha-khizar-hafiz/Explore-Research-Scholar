@@ -1,0 +1,27 @@
+{
+  "name": "explore-research-scholar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Academic portfolio of Talha Khizar Hafiz, Lecturer and Research Scholar in Islamic Studies",
+  "author": "Talha Khizar Hafiz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talha-khizar-hafiz/Explore-Research-Scholar.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/fix-segment-prefetch.mjs",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "next": "^16.4.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
