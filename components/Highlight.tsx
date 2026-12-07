@@ -13,7 +13,7 @@ const TERMS = [
   "Virtual University of Pakistan",
   "Al-Adwā",
   "Lahore",
-  "Pakistan(?! Studies)", // the country, not the subject "Pakistan Studies"
+  "Pakistan",
 ];
 
 const PATTERN = new RegExp(`(${TERMS.join("|")})`, "g");

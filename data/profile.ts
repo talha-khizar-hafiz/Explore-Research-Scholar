@@ -81,7 +81,7 @@ export const writing = {
 };
 
 export const teaching = {
-  intro: "My educational work includes teaching Islamic Studies, Tarjuma-tul-Quran and Pakistan Studies.",
+  intro: "My educational work includes teaching Islamic Studies and Translation of the Holy Quran.",
   topicsLead: "The subjects covered in my teaching and academic material include:",
   topics: [
     "Introduction to Qur’anic Studies and Uloom-ul-Qur’an",
