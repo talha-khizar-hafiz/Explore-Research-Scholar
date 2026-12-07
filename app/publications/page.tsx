@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Citation from "@/components/Citation";
-import Rosette from "@/components/Rosette";
+import Highlight from "@/components/Highlight";
 import { profile, publications, siteUrl, thesis } from "@/data/profile";
 
 const description =
-  "Research and publications of Talha Khizar Hafiz: M.Phil thesis on the status of Maryam in the Semitic religions (GCU Lahore, 2020) and a peer-reviewed article in Al-Adwā (2021).";
+  "Publications of Talha Khizar Hafiz: a peer-reviewed article in Al-Adwā (2021) and an M.Phil. thesis on the status of Maryam in the Semitic religions (GCU Lahore, 2020).";
 
 export const metadata: Metadata = {
-  title: "Research & Publications",
+  title: "Publications",
   description,
   alternates: { canonical: "/publications/" },
-  openGraph: { title: "Research & Publications", description, url: "/publications/" },
+  openGraph: { title: "Publications", description, url: "/publications/" },
 };
 
 const jsonLd = {
@@ -22,14 +21,18 @@ const jsonLd = {
       headline: p.title,
       author: p.authors.map((a) => ({ "@type": "Person", name: `${a.given} ${a.family}` })),
       datePublished: String(p.year),
-      isPartOf: { "@type": "PublicationIssue", issueNumber: p.issue, isPartOf: { "@type": "PublicationVolume", volumeNumber: p.volume, isPartOf: { "@type": "Periodical", name: p.journal } } },
+      isPartOf: {
+        "@type": "PublicationIssue",
+        issueNumber: p.issue,
+        isPartOf: { "@type": "PublicationVolume", volumeNumber: p.volume, isPartOf: { "@type": "Periodical", name: p.journal } },
+      },
       pagination: p.pages,
       url: p.url,
     })),
     {
       "@type": "Thesis",
       name: thesis.title,
-      inSupportOf: "M.Phil Islamic Studies",
+      inSupportOf: thesis.type,
       datePublished: thesis.year,
       author: { "@type": "Person", name: profile.name, url: siteUrl },
       sourceOrganization: { "@type": "CollegeOrUniversity", name: thesis.institution },
@@ -39,82 +42,62 @@ const jsonLd = {
 
 export default function PublicationsPage() {
   return (
-    <div className="page">
+    <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="wrap narrow">
-        <nav aria-label="Breadcrumb" className="crumbs">
-          <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>Publications</span>
-        </nav>
+      <h1 className="page-title">Publications</h1>
+      <p className="lede">Peer-reviewed writing and postgraduate research in Islamic Studies.</p>
 
-        <header className="page-head">
-          <Rosette className="page-mark" />
-          <p className="kicker">Research &amp; Publications</p>
-          <h1>Scholarship</h1>
-          <p className="lede">
-            Peer-reviewed writing and postgraduate research in Islamic Studies, with full citations to copy into your own
-            work.
-          </p>
-        </header>
-
-        <section aria-labelledby="articles-h" className="pub-section">
-          <h2 id="articles-h" className="list-head">
-            Journal articles <span>{publications.length}</span>
-          </h2>
-          <ol className="pub-list">
-            {publications.map((p) => (
-              <li key={p.id} className="pub">
-                <p className="pub-year">{p.year}</p>
-                <div>
-                  <h3>{p.title}</h3>
-                  <p className="pub-authors">
-                    {p.authors.map((a, i) => (
-                      <span key={a.family}>
-                        {i > 0 && (i === p.authors.length - 1 ? " & " : ", ")}
-                        {"self" in a && a.self ? <strong>{`${a.family}, ${a.initials}`}</strong> : `${a.family}, ${a.initials}`}
-                      </span>
-                    ))}
-                  </p>
-                  <p className="pub-venue">
-                    <em>{p.journal}</em>, Vol. {p.volume}, Issue {p.issue}, pp. {p.pages}
-                  </p>
-                  <p className="pub-summary">{p.summary}</p>
-                  <p className="work-links">
-                    <a href={p.url} target="_blank" rel="noopener noreferrer">
-                      Read the article ↗
-                    </a>
-                  </p>
-                  <Citation pub={p} />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="thesis-h" className="pub-section">
-          <h2 id="thesis-h" className="list-head">
-            Thesis <span>1</span>
-          </h2>
-          <article className="pub">
-            <p className="pub-year">{thesis.year}</p>
-            <div>
-              <h3>{thesis.title}</h3>
-              <p className="pub-venue">
-                {thesis.type}, {thesis.institution}
+      <section>
+        <h2 className="section-title">Journal articles</h2>
+        {publications.map((p) => (
+          <article key={p.id} className="pub pub-full">
+            <div className="gutter">
+              <span className="pill pill-venue">Al-Adwā &apos;{String(p.year).slice(2)}</span>
+            </div>
+            <div className="pub-body">
+              <a className="pub-title" href={p.url} target="_blank" rel="noopener noreferrer">
+                {p.title}
+              </a>
+              <div className="pub-authors">
+                {p.authors.map((a, i) => (
+                  <span key={a.family}>
+                    {i > 0 && (i === p.authors.length - 1 ? " & " : ", ")}
+                    {"self" in a && a.self ? <strong>{`${a.given} ${a.family}`}</strong> : `${a.given} ${a.family}`}
+                  </span>
+                ))}
+              </div>
+              <div className="pub-venue">
+                <em>{p.journal}</em>, Vol. {p.volume}, Issue {p.issue}, pp. {p.pages}, {p.year}
+              </div>
+              <p className="pub-actions">
+                <a href={p.url} target="_blank" rel="noopener noreferrer">
+                  Read the article ↗
+                </a>
               </p>
-              <p className="pub-summary">{thesis.summary}</p>
+              <Citation pub={p} />
             </div>
           </article>
-        </section>
+        ))}
+      </section>
 
-        <p className="back-row">
-          <Link className="btn" href="/#research">
-            ← Back to research
-          </Link>
-          <Link className="btn btn-primary" href="/#contact">
-            Discuss this work
-          </Link>
-        </p>
-      </div>
+      <section id="thesis">
+        <h2 className="section-title">Thesis</h2>
+        <article className="pub pub-full">
+          <div className="gutter">
+            <span className="pill pill-thesis">M.Phil. &apos;{thesis.year.slice(2)}</span>
+          </div>
+          <div className="pub-body">
+            <span className="pub-title">{thesis.title}</span>
+            <div className="pub-authors">
+              <strong>{profile.name}</strong>
+            </div>
+            <div className="pub-venue">
+              {thesis.type}, <Highlight text={thesis.institution} />, {thesis.year}
+            </div>
+            <p className="pub-summary">{thesis.summary}</p>
+          </div>
+        </article>
+      </section>
     </div>
   );
 }

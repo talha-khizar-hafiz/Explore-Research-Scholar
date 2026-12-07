@@ -1,21 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Cormorant_Garamond, Source_Serif_4 } from "next/font/google";
+import { Amiri, Source_Serif_4 } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { education, profile, publications, siteUrl } from "@/data/profile";
 import "./globals.css";
 
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
-const body = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"], variable: "--font-body", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600", "700"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const arabic = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-arabic", display: "swap" });
 
 const description =
-  "Talha Khizar Hafiz is a Lecturer and Research Scholar in Islamic Studies in Lahore, Pakistan: M.Phil (GCU Lahore), 7+ years of teaching Islamiyat, Tarjuma-tul-Quran and Pakistan Studies, and research on Sayyidah Maryam in the Semitic religions.";
+  "Talha Khizar Hafiz is an Islamic Studies researcher and lecturer in Lahore, Pakistan (M.Phil., Government College University, Lahore) working on Qur’anic studies, comparative religion, Islamic theology and contemporary religious thought.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl + "/"),
   title: {
-    default: `${profile.name} | Lecturer & Research Scholar in Islamic Studies`,
+    default: `${profile.name} | Islamic Studies Researcher · Lecturer`,
     template: `%s | ${profile.name}`,
   },
   description,
@@ -39,14 +38,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     url: "/",
-    siteName: `${profile.name}, Research Scholar`,
-    title: `${profile.name} | Lecturer & Research Scholar`,
+    siteName: `${profile.name}, Academic & Research Portfolio`,
+    title: `${profile.name} | Academic & Research Portfolio`,
     description,
     locale: "en_US",
     firstName: "Talha Khizar",
     lastName: "Hafiz",
+    images: [{ url: "/portrait-og.jpg", width: 800, height: 800, alt: `Portrait of ${profile.name}` }],
   },
-  twitter: { card: "summary", title: `${profile.name} | Lecturer & Research Scholar`, description },
+  twitter: { card: "summary", title: `${profile.name} | Academic & Research Portfolio`, description, images: ["/portrait-og.jpg"] },
   robots: { index: true, follow: true },
 };
 
@@ -54,8 +54,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5efe2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1512" },
+    { media: "(prefers-color-scheme: light)", color: "#fffdf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a1815" },
   ],
 };
 
@@ -67,13 +67,14 @@ const jsonLd = {
   jobTitle: "Lecturer in Islamic Studies",
   description,
   url: siteUrl,
+  image: `${siteUrl}/portrait-og.jpg`,
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
   worksFor: { "@type": "CollegeOrUniversity", name: "Naseem Ijaz Memorial College of Health Sciences" },
-  alumniOf: education.slice(0, 3).map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
-  knowsAbout: ["Islamic Studies", "Comparative religion", "Qur'anic studies", "Pakistan Studies"],
+  alumniOf: [...new Set(education.map((e) => e.school))].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+  knowsAbout: ["Islamic Studies", "Qur’anic studies", "Comparative religion", "Islamic theology", "Islamic ethics and law", "Digital Islamic Studies"],
   knowsLanguage: ["ur", "en", "ar", "de"],
-  hasCredential: education.slice(0, 2).map((e) => ({ "@type": "EducationalOccupationalCredential", name: e.degree })),
+  hasCredential: education.map((e) => ({ "@type": "EducationalOccupationalCredential", name: e.degree })),
   subjectOf: publications.map((p) => ({ "@type": "ScholarlyArticle", name: p.title, url: p.url })),
 };
 
@@ -83,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} ${arabic.variable}`}
+      className={`${serif.variable} ${arabic.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
